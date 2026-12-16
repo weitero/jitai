@@ -3,7 +3,7 @@
 	"name": "Jitai",
 	"version": "0.1.0",
 	"minAppVersion": "1.13.0",
-	"description": "",
+	"description": "Convert Japanese kanji from shinjitai to kyūjitai, or vice versa",
 	"author": "weitero",
 	"authorUrl": "https://github.com/weitero",
 	"fundingUrl": "",
