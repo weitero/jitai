@@ -1,7 +1,9 @@
+type Pair = readonly [shin: string, kyu: string];
+
 // 常用漢字表（364）
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/
 // [shinjitai, kyujitai]
-const JOYO: ReadonlyArray<readonly [string, string]> = [
+const JOYO: readonly Pair[] = [
 	['亜', '亞'],
 	['悪', '惡'],
 	['圧', '壓'],
@@ -371,7 +373,7 @@ const JOYO: ReadonlyArray<readonly [string, string]> = [
 // 角川新字源（10）
 // https://www.asahi-net.or.jp/~AX2S-KMTN/ref/old_chara.html
 // [shinjitai, kyujitai]
-const KADOKAWA: ReadonlyArray<readonly [string, string]> = [
+const KADOKAWA: readonly Pair[] = [
 	['飲', '飮'],
 	['顔', '顏'],
 	['冊', '册'],
@@ -388,7 +390,7 @@ const KADOKAWA: ReadonlyArray<readonly [string, string]> = [
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/tosin03/
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/pdf/jitaihyo.pdf
 // [shinjitai, kyujitai]
-const HYOGAI: ReadonlyArray<readonly [string, string]> = [
+const HYOGAI: readonly Pair[] = [
 	['唖', '啞'],
 	['頴', '穎'],
 	['鴎', '鷗'],
@@ -417,7 +419,7 @@ const HYOGAI: ReadonlyArray<readonly [string, string]> = [
 // https://www.moj.go.jp/MINJI/minji86.html
 // https://www.moj.go.jp/content/001465737.pdf
 // [shinjitai, kyujitai]
-const JINMEIYO: ReadonlyArray<readonly [string, string]> = [
+const JINMEIYO: readonly Pair[] = [
 	['亘', '亙'],
 	['凜', '凛'],
 	['尭', '堯'],
@@ -450,7 +452,7 @@ const JINMEIYO: ReadonlyArray<readonly [string, string]> = [
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf
 // [shinjitai, kyujitai]
-const TOYO: ReadonlyArray<readonly [string, string]> = [
+const TOYO: readonly Pair[] = [
 	['内', '內'],
 	['冬', '冬'],
 	['呉', '吳'],
@@ -488,17 +490,19 @@ const TOYO: ReadonlyArray<readonly [string, string]> = [
 	['鼓', '鼔'],
 ];
 
+const PAIRS: readonly Pair[] = [...JOYO, ...HYOGAI, ...JINMEIYO, ...KADOKAWA, ...TOYO];
+
 // Shinjitai with several old forms: left unchanged when converting to kyujitai
 const AMBIGUOUS = new Set(['弁']);
 
-export const toShin = new Map<string, string>();
-export const toKyu = new Map<string, string>();
+const toKyu = new Map<string, string>();
+const toShin = new Map<string, string>();
 
-for (const pairs of [JOYO, KADOKAWA, HYOGAI, JINMEIYO, TOYO]) {
-	for (const [shin, kyu] of pairs) {
-		toShin.set(kyu, shin);
-		if (!AMBIGUOUS.has(shin)) {
-			toKyu.set(shin, kyu);
-		}
+for (const [shin, kyu] of PAIRS) {
+	toShin.set(kyu, shin);
+	if (!AMBIGUOUS.has(shin)) {
+		toKyu.set(shin, kyu);
 	}
 }
+
+export { toKyu, toShin };
