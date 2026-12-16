@@ -1,7 +1,7 @@
 {
 	"id": "jitai",
 	"name": "Jitai",
-	"version": "0.2.2",
+	"version": "0.2.3",
 	"minAppVersion": "1.13.0",
 	"description": "Convert Japanese kanji from shinjitai to kyūjitai, or vice versa.",
 	"author": "weitero",
