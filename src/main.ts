@@ -19,8 +19,8 @@ class ConfirmModal extends Modal {
 
 	onOpen(): void {
 		this.setTitle('Convert the whole note?');
-		this.containerEl.setText('No text is selected.');
-		new Setting(this.modalEl)
+		this.contentEl.setText('No text is selected.');
+		new Setting(this.contentEl)
 			.addButton((button) => button.setButtonText('Cancel').onClick(() => this.close()))
 			.addButton((button) =>
 				button
