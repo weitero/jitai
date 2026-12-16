@@ -1,6 +1,6 @@
 {
 	"name": "Jitai",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"description": "Convert Japanese kanji from shinjitai to kyūjitai, or vice versa",
 	"main": "main.js",
 	"type": "module",
