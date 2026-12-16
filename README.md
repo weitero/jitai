@@ -30,8 +30,8 @@ in Obsidian.
 
 - Select text and run **Convert to 舊字體 (kyūjitai)** or **Convert to 新字体
   (shinjitai)** from the command palette or editor context menu.
-- With no selection, either command offers to convert the whole note if it
-  finds characters to change.
+- With no selection, either command offers to convert the whole note if it finds
+  characters to change.
 
 Jitai replaces individual characters using its built-in kanji mappings; it does
 not interpret words or context. The mappings include common-use, name-use, and
@@ -71,6 +71,13 @@ earlier sources.
     - The Tōyō Kanji table form differs from the [Tōyō Kanji Jitai table (当用漢字字体表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html).
 
     For the comparison cases, use the Tōyō Kanji table form as the kyūjitai.
+
+6. Additional pairs are based on secondary references to [JIS 83 revision
+   changes (JIS83制定時の変更点)](https://www.asahi-net.or.jp/~AX2S-KMTN/ref/jis78-83.html) and [JIS 2004
+   revision changes (JIS2004制定時の変更点)](https://www.asahi-net.or.jp/~AX2S-KMTN/ref/jis2000-2004.html). These
+   pages show character-form differences but do not label them as shinjitai or
+   kyūjitai. The direction of each pair is inferred by comparing its forms with
+   sources 1 through 5.
 
 Some kyūjitai kanji are difficult to enter with standard IMEs. Their plain
 Unicode text characters were copied from
