@@ -65,18 +65,17 @@ earlier sources.
    Jigen](https://www.asahi-net.or.jp/~AX2S-KMTN/ref/old_chara.html).
 5. For Jōyō shinjitai still lacking a kyūjitai after the first four sources, add
    a Tōyō-based pair when:
-   - The [Tōyō Kanji table (当用漢字表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf)
-     explicitly lists the pair.
-   - The Tōyō Kanji table form differs from the Jōyō Kanji table form.
-   - The Tōyō Kanji table form differs from the [Tōyō Kanji Jitai table (当用漢字字体表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html).
+    - The [Tōyō Kanji table (当用漢字表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf)
+      explicitly lists the pair.
+    - The Tōyō Kanji table form differs from the Jōyō Kanji table form.
+    - The Tōyō Kanji table form differs from the [Tōyō Kanji Jitai table (当用漢字字体表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html).
 
-   For the comparison cases, use the Tōyō Kanji table form as the kyūjitai.
+    For the comparison cases, use the Tōyō Kanji table form as the kyūjitai.
 
-## Character entry
-
-Pairs were entered using Traditional Chinese, Japanese, and Simplified Chinese
-IMEs. Kyūjitai forms unavailable through those IMEs were copied from
-[UnicodePlus](https://unicodeplus.com/).
+Some kyūjitai kanji are difficult to enter with standard IMEs. Their plain
+Unicode text characters were copied from
+[UnicodePlus](https://unicodeplus.com/). No glyphs, font data, or images were
+taken from any source.
 
 ## License
 
