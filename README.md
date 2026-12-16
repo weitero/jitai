@@ -20,6 +20,10 @@ not interpret words or context. The mappings include common-use, name-use, and
 other listed kanji forms. The character 弁 is left unchanged when converting to
 kyūjitai because it has multiple historical forms.
 
+Jitai replaces each form with its own Unicode character instead of using
+variation selectors to display alternate glyphs. This avoids potential search
+issues caused by variation selectors.
+
 You may need a font that distinguishes shinjitai and kyūjitai glyphs to see
 their differences. All kanji pairs have been checked in Hiragino Mincho to
 confirm both forms display distinctly; other fonts may render them differently.
