@@ -8,6 +8,24 @@
 Jitai converts Japanese kanji between shinjitai (新字体) and kyūjitai (舊字體)
 in Obsidian.
 
+## Install
+
+### With BRAT
+
+1. Install and enable **BRAT** from Obsidian's Community plugins.
+2. Open **Settings -> BRAT**, select **Add Beta plugin**, and enter
+   `weitero/jitai`.
+3. Add Jitai, then enable it under **Settings -> Community plugins**.
+
+### Manually
+
+1. Download `main.js` and `manifest.json` from the [latest Jitai
+   release](https://github.com/weitero/jitai/releases/latest).
+2. Create `<vault>/.obsidian/plugins/jitai/` and place both files in that
+   folder.
+3. Reload Obsidian, then enable **Jitai** under **Settings -> Community
+   plugins**.
+
 ## Use
 
 - Select text and run **Convert to 舊字體 (kyūjitai)** or **Convert to 新字体
@@ -59,24 +77,6 @@ earlier sources.
 Pairs were entered using Traditional Chinese, Japanese, and Simplified Chinese
 IMEs. Kyūjitai forms unavailable through those IMEs were copied from
 [UnicodePlus](https://unicodeplus.com/).
-
-## Install
-
-### With BRAT
-
-1. Install and enable **BRAT** from Obsidian's Community plugins.
-2. Open **Settings -> BRAT**, select **Add Beta plugin**, and enter
-   `weitero/jitai`.
-3. Add Jitai, then enable it under **Settings -> Community plugins**.
-
-### Manually
-
-1. Download `main.js` and `manifest.json` from the [latest Jitai
-   release](https://github.com/weitero/jitai/releases/latest).
-2. Create `<vault>/.obsidian/plugins/jitai/` and place both files in that
-   folder.
-3. Reload Obsidian, then enable **Jitai** under **Settings -> Community
-   plugins**.
 
 ## License
 
