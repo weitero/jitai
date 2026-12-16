@@ -34,25 +34,19 @@ does not transmit note contents.
 Sources are applied in the order below. Each source adds pairs not covered by
 earlier sources.
 
-1. The 2010 [Jōyō Kanji table (常用漢字
-   表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/).
-2. Additional entries from the [Hyōgai Kanji Jitai table (表外漢字字体
-   表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/tosin03/)
+1. The 2010 [Jōyō Kanji table (常用漢字表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/).
+2. Additional entries from the [Hyōgai Kanji Jitai table (表外漢字字体表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/tosin03/)
    that are not in the Jōyō table.
-3. Additional entries from the [Jinmeiyō Kanji table (人名用漢字
-   表)](https://www.moj.go.jp/content/001465737.pdf) that are in neither earlier
+3. Additional entries from the [Jinmeiyō Kanji table (人名用漢字表)](https://www.moj.go.jp/content/001465737.pdf) that are in neither earlier
    source.
 4. Additional entries from the [Shin-kyūjitai table based on Kadokawa Shin
    Jigen](https://www.asahi-net.or.jp/~AX2S-KMTN/ref/old_chara.html).
 5. For Jōyō shinjitai still lacking a kyūjitai after the first four sources, add
    a Tōyō-based pair when:
-   - The [Tōyō Kanji table (当用漢字
-     表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf)
+   - The [Tōyō Kanji table (当用漢字表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf)
      explicitly lists the pair.
    - The Tōyō Kanji table form differs from the Jōyō Kanji table form.
-   - The Tōyō Kanji table form differs from the [Tōyō Kanji Jitai table (当用漢
-     字字体
-     表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html).
+   - The Tōyō Kanji table form differs from the [Tōyō Kanji Jitai table (当用漢字字体表)](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html).
 
    For the comparison cases, use the Tōyō Kanji table form as the kyūjitai.
 
