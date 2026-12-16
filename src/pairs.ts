@@ -415,7 +415,7 @@ const HYOGAI: readonly Pair[] = [
 	['弯', '彎'],
 ];
 
-// 人名用漢字表（26）
+// 人名用漢字表（24）
 // https://www.moj.go.jp/MINJI/minji86.html
 // https://www.moj.go.jp/content/001465737.pdf
 // [shinjitai, kyujitai]
