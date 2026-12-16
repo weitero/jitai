@@ -505,4 +505,4 @@ for (const [shin, kyu] of PAIRS) {
 	}
 }
 
-export { toKyu, toShin };
+export { PAIRS, toKyu, toShin };
