@@ -491,7 +491,7 @@ const TOYO: readonly Pair[] = [
 	['鼓', '鼔'],
 ];
 
-// JIS制定時の変更点
+// JIS制定時の変更点（55）
 // https://www.asahi-net.or.jp/~AX2S-KMTN/ref/jis78-83.html
 // https://www.asahi-net.or.jp/~AX2S-KMTN/ref/jis2000-2004.html
 // [shinjitai, kyujitai]
