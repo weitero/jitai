@@ -1,10 +1,7 @@
 import { App, Editor, Modal, Notice, Plugin, Setting } from 'obsidian';
 import { toKyu, toShin } from './pairs';
-
-const DIRECTIONS = [
-	{ id: 'to-kyujitai', title: 'Convert to 舊字體 (kyūjitai)', map: toKyu },
-	{ id: 'to-shinjitai', title: 'Convert to 新字体 (shinjitai)', map: toShin },
-] as const;
+import { DEFAULT_SETTINGS, JitaiSettings, JitaiSettingTab } from './settings';
+import { parsePairs } from './utils';
 
 const convert = (text: string, map: Map<string, string>): string =>
 	Array.from(text, (c) => map.get(c) ?? c).join('');
@@ -12,7 +9,7 @@ const convert = (text: string, map: Map<string, string>): string =>
 class ConfirmModal extends Modal {
 	constructor(
 		app: App,
-		private onConfirm: () => void,
+		private readonly onConfirm: () => void,
 	) {
 		super(app);
 	}
@@ -35,12 +32,25 @@ class ConfirmModal extends Modal {
 }
 
 export default class JitaiPlugin extends Plugin {
-	onload(): void {
+	settings: JitaiSettings = { ...DEFAULT_SETTINGS };
+	toKyu = new Map(toKyu);
+	toShin = new Map(toShin);
+
+	async onload() {
+		await this.loadSettings();
+		this.overrideMaps();
+		this.addSettingTab(new JitaiSettingTab(this.app, this));
+
+		const DIRECTIONS = [
+			{ id: 'to-kyujitai', title: 'Convert to 舊字體 (kyūjitai)', map: () => this.toKyu },
+			{ id: 'to-shinjitai', title: 'Convert to 新字体 (shinjitai)', map: () => this.toShin },
+		] as const;
+
 		for (const { id, title, map } of DIRECTIONS) {
 			this.addCommand({
 				id,
 				name: title,
-				editorCallback: (editor) => this.convertEditor(editor, map),
+				editorCallback: (editor) => this.convertEditor(editor, map()),
 			});
 		}
 
@@ -53,12 +63,28 @@ export default class JitaiPlugin extends Plugin {
 							.setTitle(title)
 							.setIcon('languages')
 							.onClick(() =>
-								editor.replaceSelection(convert(editor.getSelection(), map)),
+								editor.replaceSelection(convert(editor.getSelection(), map())),
 							),
 					);
 				}
 			}),
 		);
+	}
+
+	async loadSettings() {
+		const saved = (await this.loadData()) as JitaiSettings | null;
+		this.settings = { ...DEFAULT_SETTINGS, ...saved };
+	}
+
+	overrideMaps() {
+		const newToKyu = new Map(toKyu);
+		const newToShin = new Map(toShin);
+		for (const [shin, kyu] of parsePairs(this.settings.userPairs).pairs) {
+			newToKyu.set(shin, kyu);
+			newToShin.set(kyu, shin);
+		}
+		this.toKyu = newToKyu;
+		this.toShin = newToShin;
 	}
 
 	private convertEditor(editor: Editor, map: Map<string, string>): void {
