@@ -448,7 +448,7 @@ const JINMEIYO: readonly Pair[] = [
 	['涼', '凉'],
 ];
 
-// 当用漢字表（36）
+// 当用漢字表（35）
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/enkaku12.html
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/sisaku/enkaku/pdf/12_001.pdf
 // [shinjitai, kyujitai]
@@ -473,7 +473,6 @@ const TOYO: readonly Pair[] = [
 	['益', '益'],
 	['税', '稅'],
 	['精', '精'],
-	['系', '絲'],
 	['絶', '絕'],
 	['羽', '羽'],
 	['脱', '脫'],
