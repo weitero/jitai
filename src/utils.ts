@@ -9,3 +9,10 @@ export function parsePairs(text: string) {
 	});
 	return { pairs, badLines };
 }
+
+export function parseKanjiList(text: string) {
+	const kanjiList: string[] = [];
+	const chars = Array.from(text.replace(/\s\n/g, ''));
+	if (chars.length !== 0) chars.forEach((value) => kanjiList.push(value));
+	return kanjiList;
+}
