@@ -4,8 +4,14 @@ import { parsePairs } from './utils';
 
 export interface JitaiSettings {
 	userPairs: string;
+	disabledShinjitai: string;
+	disabledKyujitai: string;
 }
-export const DEFAULT_SETTINGS: JitaiSettings = { userPairs: '' };
+export const DEFAULT_SETTINGS: JitaiSettings = {
+	userPairs: '',
+	disabledShinjitai: '',
+	disabledKyujitai: '',
+};
 
 export class JitaiSettingTab extends PluginSettingTab {
 	plugin: JitaiPlugin;
@@ -16,7 +22,8 @@ export class JitaiSettingTab extends PluginSettingTab {
 
 	override async setControlValue(key: string, value: unknown): Promise<void> {
 		await super.setControlValue(key, value);
-		if (key === 'userPairs') this.plugin.overrideMaps();
+		if (key === 'userPairs' || key === 'disabledShinjitai' || key === 'disabledKyujitai')
+			this.plugin.overrideMaps();
 	}
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
@@ -35,6 +42,26 @@ export class JitaiSettingTab extends PluginSettingTab {
 							? `Invalid lines: ${badLines.join(', ')}`
 							: undefined;
 					},
+				},
+			},
+			{
+				name: 'Ignore shinjitai kanji',
+				desc: 'These kanji will be ignore during shinjitai-to-kyūjitai conversion.',
+				control: {
+					type: 'textarea' as const,
+					key: 'disabledShinjitai',
+					placeholder: '余富島野',
+					rows: 2,
+				},
+			},
+			{
+				name: 'Ignored kyūjitai kanji',
+				desc: 'These kanji will be ignored during kyūjitai-to-shinjitai conversion.',
+				control: {
+					type: 'textarea' as const,
+					key: 'disabledKyujitai',
+					placeholder: '嶋',
+					rows: 2,
 				},
 			},
 		];

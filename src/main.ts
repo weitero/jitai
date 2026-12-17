@@ -1,7 +1,7 @@
 import { App, Editor, Modal, Notice, Plugin, Setting } from 'obsidian';
 import { toKyu, toShin } from './pairs';
 import { DEFAULT_SETTINGS, JitaiSettings, JitaiSettingTab } from './settings';
-import { parsePairs } from './utils';
+import { parseKanjiList, parsePairs } from './utils';
 
 const convert = (text: string, map: Map<string, string>): string =>
 	Array.from(text, (c) => map.get(c) ?? c).join('');
@@ -83,6 +83,16 @@ export default class JitaiPlugin extends Plugin {
 			newToKyu.set(shin, kyu);
 			newToShin.set(kyu, shin);
 		}
+
+		const ignoredKyu = parseKanjiList(this.settings.disabledKyujitai);
+		const ignoredShin = parseKanjiList(this.settings.disabledShinjitai);
+		for (const kyu of ignoredKyu) {
+			newToShin.delete(kyu);
+		}
+		for (const shin of ignoredShin) {
+			newToKyu.delete(shin);
+		}
+
 		this.toKyu = newToKyu;
 		this.toShin = newToShin;
 	}
