@@ -80,8 +80,8 @@ export default class JitaiPlugin extends Plugin {
 		const newToKyu = new Map(this.toKyu);
 		const newToShin = new Map(this.toShin);
 
-		const ignoredKyu = parseKanjiList(this.settings.ignoredKyujitai);
-		const ignoredShin = parseKanjiList(this.settings.ignoredShinjitai);
+		const ignoredKyu = parseKanjiList(this.settings.disabledKyujitai);
+		const ignoredShin = parseKanjiList(this.settings.disabledShinjitai);
 		ignoredShin.push('弁');
 		BUILTINS.filter((p) => this.settings.enabledPairs.includes(p.id)).forEach((p) => {
 			for (const [shin, kyu] of p.pairs) {
