@@ -84,8 +84,8 @@ export default class JitaiPlugin extends Plugin {
 			newToShin.set(kyu, shin);
 		}
 
-		const ignoredKyu = parseKanjiList(this.settings.disabledKyujitai);
-		const ignoredShin = parseKanjiList(this.settings.disabledShinjitai);
+		const ignoredKyu = parseKanjiList(this.settings.ignoredKyujitai);
+		const ignoredShin = parseKanjiList(this.settings.ignoredShinjitai);
 		for (const kyu of ignoredKyu) {
 			newToShin.delete(kyu);
 		}

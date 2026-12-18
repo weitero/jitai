@@ -4,13 +4,13 @@ import { parsePairs } from './utils';
 
 export interface JitaiSettings {
 	userPairs: string;
-	disabledShinjitai: string;
-	disabledKyujitai: string;
+	ignoredShinjitai: string;
+	ignoredKyujitai: string;
 }
 export const DEFAULT_SETTINGS: JitaiSettings = {
 	userPairs: '',
-	disabledShinjitai: '',
-	disabledKyujitai: '',
+	ignoredShinjitai: '',
+	ignoredKyujitai: '',
 };
 
 export class JitaiSettingTab extends PluginSettingTab {
@@ -53,7 +53,7 @@ export class JitaiSettingTab extends PluginSettingTab {
 						desc: 'These kanji will be ignore during shinjitai-to-kyūjitai conversion.',
 						control: {
 							type: 'textarea' as const,
-							key: 'disabledShinjitai',
+							key: 'ignoredShinjitai',
 							placeholder: '余富島野',
 							rows: 2,
 						},
@@ -63,7 +63,7 @@ export class JitaiSettingTab extends PluginSettingTab {
 						desc: 'These kanji will be ignored during kyūjitai-to-shinjitai conversion.',
 						control: {
 							type: 'textarea' as const,
-							key: 'disabledKyujitai',
+							key: 'ignoredKyujitai',
 							placeholder: '嶋',
 							rows: 2,
 						},
