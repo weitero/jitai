@@ -80,28 +80,19 @@ export default class JitaiPlugin extends Plugin {
 		const newToKyu = new Map(this.toKyu);
 		const newToShin = new Map(this.toShin);
 
-		const AMBIGUOUS = new Set(['弁']);
+		const ignoredKyu = parseKanjiList(this.settings.ignoredKyujitai);
+		const ignoredShin = parseKanjiList(this.settings.ignoredShinjitai);
+		ignoredShin.push('弁');
 		BUILTINS.filter((p) => this.settings.enabledPairs.includes(p.id)).forEach((p) => {
 			for (const [shin, kyu] of p.pairs) {
-				if (!AMBIGUOUS.has(shin)) {
-					newToKyu.set(shin, kyu);
-				}
-				newToShin.set(kyu, shin);
+				if (!ignoredShin.includes(shin)) newToKyu.set(shin, kyu);
+				if (!ignoredKyu.includes(kyu)) newToShin.set(kyu, shin);
 			}
 		});
 
 		for (const [shin, kyu] of parsePairs(this.settings.userPairs).pairs) {
 			newToKyu.set(shin, kyu);
 			newToShin.set(kyu, shin);
-		}
-
-		const ignoredKyu = parseKanjiList(this.settings.ignoredKyujitai);
-		const ignoredShin = parseKanjiList(this.settings.ignoredShinjitai);
-		for (const kyu of ignoredKyu) {
-			newToShin.delete(kyu);
-		}
-		for (const shin of ignoredShin) {
-			newToKyu.delete(shin);
 		}
 
 		this.toKyu = newToKyu;
