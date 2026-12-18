@@ -85,8 +85,8 @@ export class JitaiSettingTab extends PluginSettingTab {
 						},
 					},
 					{
-						name: 'Ignore shinjitai kanji',
-						desc: 'These kanji will be ignore during shinjitai-to-kyūjitai conversion.',
+						name: 'Ignored shinjitai kanji',
+						desc: 'These kanji will be ignored during shinjitai-to-kyūjitai conversion.',
 						control: {
 							type: 'textarea' as const,
 							key: 'disabledShinjitai',
