@@ -1,5 +1,5 @@
 import { App, Editor, Modal, Notice, Plugin, Setting } from 'obsidian';
-import { toKyu, toShin } from './pairs';
+import { BUILTINS } from './pairs';
 import { DEFAULT_SETTINGS, JitaiSettings, JitaiSettingTab } from './settings';
 import { parseKanjiList, parsePairs } from './utils';
 
@@ -33,8 +33,8 @@ class ConfirmModal extends Modal {
 
 export default class JitaiPlugin extends Plugin {
 	settings: JitaiSettings = { ...DEFAULT_SETTINGS };
-	toKyu = new Map(toKyu);
-	toShin = new Map(toShin);
+	toKyu = new Map<string, string>();
+	toShin = new Map<string, string>();
 
 	async onload() {
 		await this.loadSettings();
@@ -77,8 +77,19 @@ export default class JitaiPlugin extends Plugin {
 	}
 
 	overrideMaps() {
-		const newToKyu = new Map(toKyu);
-		const newToShin = new Map(toShin);
+		const newToKyu = new Map(this.toKyu);
+		const newToShin = new Map(this.toShin);
+
+		const AMBIGUOUS = new Set(['弁']);
+		BUILTINS.filter((p) => this.settings.enabledPairs.includes(p.id)).forEach((p) => {
+			for (const [shin, kyu] of p.pairs) {
+				if (!AMBIGUOUS.has(shin)) {
+					newToKyu.set(shin, kyu);
+				}
+				newToShin.set(kyu, shin);
+			}
+		});
+
 		for (const [shin, kyu] of parsePairs(this.settings.userPairs).pairs) {
 			newToKyu.set(shin, kyu);
 			newToShin.set(kyu, shin);
