@@ -554,27 +554,29 @@ const JIS: readonly Pair[] = [
 	['倶', '俱'],
 ];
 
-const PAIRS: readonly Pair[] = [
-	...JOYO, // 常用漢字表
-	...JINMEIYO1, // 人名用漢字表(一)
-	...JINMEIYO2, // 人名用漢字表(二)
-	...HYOGAI, // 表外漢字字体表
-	...KADOKAWA, // 角川新字源
-	...TOYO, // 当用漢字表
-	...JIS, // 拡張新字体
+export type Id = 'joyo' | 'jinmeiyo1' | 'jinmeiyo2' | 'hyogai' | 'kadokawa' | 'toyo' | 'jis';
+
+export const BUILTINS: { id: Id; name: string; desc: string; pairs: readonly Pair[] }[] = [
+	{ id: 'joyo', name: 'Jōyō kanji', desc: '常用漢字 (lit. common-use kanji)', pairs: JOYO },
+	{
+		id: 'jinmeiyo1',
+		name: 'Jinmeiyō kanji (1)',
+		desc: '人名用漢字 (lit. kanji for personal names)',
+		pairs: JINMEIYO1,
+	},
+	{
+		id: 'jinmeiyo2',
+		name: 'Jinmeiyō kanji (2)',
+		desc: '人名用漢字 (lit. kanji for personal names)',
+		pairs: JINMEIYO2,
+	},
+	{
+		id: 'hyogai',
+		name: 'Hyōgai kanji',
+		desc: '表外漢字 (lit. kanji outside Jōyō and Jinmeiyō kanji)',
+		pairs: HYOGAI,
+	},
+	{ id: 'kadokawa', name: 'Kadokawa Shin Jigen', desc: '角川新字源', pairs: KADOKAWA },
+	{ id: 'toyo', name: 'Tōyō kanji', desc: '当用漢字 (lit. daily-use kanji)', pairs: TOYO },
+	{ id: 'jis', name: 'Extended shinjitai', desc: '拡張新字体', pairs: JIS },
 ];
-
-// Shinjitai with several old forms: left unchanged when converting to kyujitai
-const AMBIGUOUS = new Set(['弁']);
-
-const toKyu = new Map<string, string>();
-const toShin = new Map<string, string>();
-
-for (const [shin, kyu] of PAIRS) {
-	toShin.set(kyu, shin);
-	if (!AMBIGUOUS.has(shin)) {
-		toKyu.set(shin, kyu);
-	}
-}
-
-export { PAIRS, toKyu, toShin };

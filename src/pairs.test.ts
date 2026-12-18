@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PAIRS, toKyu, toShin } from './pairs';
+import { BUILTINS } from './pairs';
+
+const PAIRS = BUILTINS.flatMap(({ pairs }) => pairs);
 
 describe('kanji mappings', () => {
 	it('contains no duplicate mapping pairs', () => {
@@ -7,12 +9,9 @@ describe('kanji mappings', () => {
 		expect(distinctPairCount).toBe(PAIRS.length);
 	});
 
-	it('leaves 弁 unchanged for kyūjitai and converts its old forms to 弁', () => {
-		expect(toKyu.has('弁')).toBe(false);
-		expect(['辨', '瓣', '辯'].map((character) => toShin.get(character))).toEqual([
-			'弁',
-			'弁',
-			'弁',
-		]);
+	it('includes all three old forms of 弁 in the mapping data', () => {
+		const oldForms = PAIRS.filter(([shin]) => shin === '弁').map(([, kyu]) => kyu);
+
+		expect(oldForms).toEqual(['辨', '瓣', '辯']);
 	});
 });
