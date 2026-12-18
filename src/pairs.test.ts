@@ -4,7 +4,6 @@ import { PAIRS, toKyu, toShin } from './pairs';
 describe('kanji mappings', () => {
 	it('contains no duplicate mapping pairs', () => {
 		const distinctPairCount = new Set(PAIRS.map((pair) => JSON.stringify(pair))).size;
-
 		expect(distinctPairCount).toBe(PAIRS.length);
 	});
 

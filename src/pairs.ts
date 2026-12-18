@@ -310,9 +310,9 @@ const JOYO: readonly Pair[] = [
 	['餅', '餠'],
 	['辺', '邊'],
 	['変', '變'],
-	['弁', '辨'],
-	['弁', '瓣'],
-	['弁', '辯'],
+	['弁', '辨'], // ambiguous
+	['弁', '瓣'], // ambiguous
+	['弁', '辯'], // ambiguous
 	['勉', '勉'],
 	['歩', '步'],
 	['宝', '寶'],
@@ -370,23 +370,46 @@ const JOYO: readonly Pair[] = [
 	['湾', '灣'],
 ];
 
-// 角川新字源（10）
-// https://www.asahi-net.or.jp/~AX2S-KMTN/ref/old_chara.html
+// 人名用漢字表（25）
+// https://www.moj.go.jp/MINJI/minji86.html
+// https://www.moj.go.jp/content/001465737.pdf
 // [shinjitai, kyujitai]
-const KADOKAWA: readonly Pair[] = [
-	['飲', '飮'],
-	['顔', '顏'],
-	['冊', '册'],
-	['舎', '舍'],
-	['舗', '舖'],
-	['没', '沒'],
-	['隷', '隸'],
-	['晋', '晉'],
-	['瑶', '瑤'],
-	['聡', '聰'],
+
+// 人名用漢字表(一)
+const JINMEIYO1: readonly Pair[] = [
+	['亘', '亙'],
+	['凜', '凛'],
+	['尭', '堯'],
+	['巌', '巖'],
+	['晃', '晄'],
+	['桧', '檜'],
+	['槙', '槇'],
+	['渚', '渚'],
+	['猪', '猪'],
+	['琢', '琢'],
+	['祢', '禰'],
+	['祐', '祐'],
+	['祷', '禱'],
+	['禄', '祿'],
+	['禎', '禎'],
+	['穣', '穰'],
+	['萌', '萠'],
+	['遥', '遙'],
 ];
 
-// 表外漢字字体表（19）
+// 人名用漢字表(二)
+const JINMEIYO2: readonly Pair[] = [
+	['園', '薗'],
+	// ['駆', '駈'], // Override an entry in `JOYO`
+	['島', '嶋'],
+	['杯', '盃'],
+	['富', '冨'],
+	['峰', '峯'],
+	['野', '埜'],
+	['涼', '凉'],
+];
+
+// 表外漢字字体表（18）
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/tosin03/
 // https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kakuki/22/pdf/jitaihyo.pdf
 // [shinjitai, kyujitai]
@@ -401,51 +424,34 @@ const HYOGAI: readonly Pair[] = [
 	['繍', '繡'],
 	['蒋', '蔣'],
 	['醤', '醬'],
-	// ['曽', '曾'],
+	// ['曽', '曾'], // Repeat an entry in `JOYO`
 	['掻', '搔'],
-	// ['痩', '瘦'],
-	['祷', '禱'],
+	// ['痩', '瘦'], // Repeat an entry in `JOYO`
+	// ['祷', '禱'], // Repeat an entry in `JINMEIYO1`
 	['屏', '屛'],
 	['并', '幷'],
 	['桝', '枡'],
-	// ['麺', '麵'],
+	// ['麺', '麵'], // Repeat an entry in `JOYO`
 	['沪', '濾'],
 	['芦', '蘆'],
 	['蝋', '蠟'],
 	['弯', '彎'],
 ];
 
-// 人名用漢字表（24）
-// https://www.moj.go.jp/MINJI/minji86.html
-// https://www.moj.go.jp/content/001465737.pdf
+// 角川新字源（10）
+// https://www.asahi-net.or.jp/~AX2S-KMTN/ref/old_chara.html
 // [shinjitai, kyujitai]
-const JINMEIYO: readonly Pair[] = [
-	['亘', '亙'],
-	['凜', '凛'],
-	['尭', '堯'],
-	['巌', '巖'],
-	['晃', '晄'],
-	['桧', '檜'],
-	['槙', '槇'],
-	['渚', '渚'],
-	['猪', '猪'],
-	['琢', '琢'],
-	['祢', '禰'],
-	['祐', '祐'],
-	// ['祷', '禱'],
-	['禄', '祿'],
-	['禎', '禎'],
-	['穣', '穰'],
-	['萌', '萠'],
-	['遥', '遙'],
-	['園', '薗'],
-	// ['駆', '駈'],
-	['島', '嶋'],
-	['杯', '盃'],
-	['富', '冨'],
-	['峰', '峯'],
-	['野', '埜'],
-	['涼', '凉'],
+const KADOKAWA: readonly Pair[] = [
+	['飲', '飮'],
+	['顔', '顏'],
+	['冊', '册'],
+	['舎', '舍'],
+	['舗', '舖'],
+	['没', '沒'],
+	['隷', '隸'],
+	['晋', '晉'],
+	['瑶', '瑤'],
+	['聡', '聰'],
 ];
 
 // 当用漢字表（35）
@@ -548,7 +554,15 @@ const JIS: readonly Pair[] = [
 	['倶', '俱'],
 ];
 
-const PAIRS: readonly Pair[] = [...JOYO, ...HYOGAI, ...JINMEIYO, ...KADOKAWA, ...TOYO, ...JIS];
+const PAIRS: readonly Pair[] = [
+	...JOYO, // 常用漢字表
+	...JINMEIYO1, // 人名用漢字表(一)
+	...JINMEIYO2, // 人名用漢字表(二)
+	...HYOGAI, // 表外漢字字体表
+	...KADOKAWA, // 角川新字源
+	...TOYO, // 当用漢字表
+	...JIS, // 拡張新字体
+];
 
 // Shinjitai with several old forms: left unchanged when converting to kyujitai
 const AMBIGUOUS = new Set(['弁']);
